@@ -1,0 +1,36 @@
+{
+  "project": "SANIA Character Studio",
+  "reference_image_required": true,
+  "adult_character": true,
+  "identity_lock": [
+    "same face as supplied reference image",
+    "shoulder-length softly wavy light-brown hair",
+    "natural bangs",
+    "warm friendly expression",
+    "natural makeup and realistic skin texture"
+  ],
+  "wardrobe": {
+    "jacket": "deep-red tailored blazer",
+    "top": "draped red blouse",
+    "trousers": "matching red wide-leg trousers",
+    "shoes": "cream pointed shoes"
+  },
+  "jewelry": [
+    "gold necklace with round green jade pendant",
+    "delicate drop earrings",
+    "thin gold ring"
+  ],
+  "visual_style": "photorealistic editorial studio photography",
+  "background": "warm ivory seamless studio",
+  "generation_rule": "one independent image per prompt; never create a collage",
+  "views": [
+    "front full-body",
+    "side full-body",
+    "back full-body",
+    "portrait close-up",
+    "gentle happy expression",
+    "joyful laughing expression",
+    "bright natural smile",
+    "jewelry detail"
+  ]
+}
