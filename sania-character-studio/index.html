@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANIA Character Studio</title>
+<style>
+:root{--bg:#10120f;--panel:#1b1e19;--gold:#c6a66a;--cream:#f3eee4;--muted:#aaa69d;--line:#3c392f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#343023 0,transparent 36%),var(--bg);color:var(--cream);font:15px/1.5 Inter,system-ui,sans-serif}
+header{padding:42px max(22px,calc((100vw - 1120px)/2)) 26px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);letter-spacing:.24em;text-transform:uppercase;font-size:11px}h1{font:clamp(38px,7vw,68px)/1 Georgia,serif;letter-spacing:.12em;margin:12px 0}header p{color:var(--muted);max-width:650px;margin:0}
+main{max-width:1120px;margin:auto;padding:28px 22px 70px}.layout{display:grid;grid-template-columns:330px 1fr;gap:22px}
+.panel,.view{background:linear-gradient(145deg,#20231e,#171915);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{font:24px Georgia,serif;margin:0 0 12px}.muted{color:var(--muted)}.upload{border:1px dashed #756747;border-radius:12px;padding:18px;text-align:center;margin:16px 0}
+input[type=file]{max-width:100%;color:var(--muted)}.preview{width:100%;max-height:300px;object-fit:contain;border-radius:10px;background:#292a25;display:none;margin-top:12px}
+.note{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.view{padding:17px}.num{color:var(--gold);font-size:11px;letter-spacing:.2em}.view h3{font:21px Georgia,serif;margin:7px 0}.view p{color:var(--muted);font-size:13px;min-height:60px}
+button{border:1px solid var(--gold);background:var(--gold);color:#171610;border-radius:30px;padding:10px 15px;font-weight:650;cursor:pointer}button.secondary{background:transparent;color:var(--cream);border-color:var(--line)}button:hover{filter:brightness(1.1)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.all{margin:20px 0}.status{color:var(--gold);min-height:20px;font-size:12px}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Character continuity workspace</div><h1>SANIA</h1><p>Eight individual reference views. Keep the same face, hair, red tailored suit and signature jade jewelry in every generation.</p></header>
+<main><div class="layout">
+<aside class="panel"><h2>Reference image</h2><p class="muted">Upload the supplied SANIA profile sheet or a single clear portrait to use as your visual reference in your chosen image-generation tool.</p>
+<div class="upload"><input id="file" type="file" accept="image/*"><img id="preview" class="preview" alt="Uploaded reference preview"></div>
+<p class="note">The image stays in this browser session. This demo does not upload it to a server or generate images.</p>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h2>Character lock</h2><p class="muted">Adult woman; same facial identity; shoulder-length softly wavy light-brown hair with bangs; natural makeup; deep-red blazer, draped red blouse and matching wide-leg trousers; gold necklace with round green jade pendant, delicate drop earrings and thin gold ring.</p>
+<p class="note">Studio look: warm ivory background, soft editorial lighting, realistic anatomy, skin, hair and fabric.</p><div class="status" id="status" aria-live="polite"></div></aside>
+<section><div class="grid" id="views"></div><div class="all actions"><button id="copyAll">Copy all 8 prompts</button><button class="secondary" id="download">Download prompt pack (.txt)</button></div><p class="note">Each prompt is designed for one separate image. Do not combine them into a collage or contact sheet.</p></section>
+</div></main><footer>SANIA CHARACTER STUDIO · Prompt workspace · No API keys required</footer>
+<script>
+const common="Use the supplied SANIA reference image as the identity reference. Depict the same adult woman; preserve her exact facial identity, shoulder-length softly wavy light-brown hair with natural bangs, warm complexion and natural makeup. Outfit: deep-red tailored blazer, draped red blouse and matching wide-leg trousers; gold necklace with round green jade pendant, delicate drop earrings and thin gold ring. Warm ivory seamless studio background, soft flattering editorial lighting, photorealistic detail. One image only; no collage, grid, labels, captions, borders, watermarks or text.";
+const views=[
+["Front full-body","Straight-on front view, standing naturally with relaxed shoulders and hands visible. Show the complete red tailored pantsuit and cream pointed shoes, head to shoes, centered, elegant neutral pose."],
+["Side full-body","Full-body left-facing side profile, arms relaxed. Show the complete outfit, hairstyle, jade pendant and natural silhouette from head to shoes."],
+["Back full-body","Full-body rear view, standing straight with arms relaxed. Clearly show the blazer's back tailoring and natural wavy hair falling over it; entire figure visible."],
+["Portrait close-up","Chest-up editorial portrait looking toward camera with a gentle confident smile. Clearly show face, bangs, wavy hair, red blazer and jade pendant; natural skin texture and realistic eyes."],
+["Gentle happy expression","Head-and-shoulders portrait with a subtle warm closed-mouth smile and relaxed eyes. Maintain exact identity and styling."],
+["Joyful laughing expression","Head-and-shoulders portrait laughing naturally, genuine open smile and joyful eyes. Keep facial identity and anatomy consistent; avoid distortion."],
+["Bright natural smile","Head-and-shoulders portrait giving a bright friendly smile directly toward camera. Maintain realistic facial anatomy and exact character continuity."],
+["Jewelry detail","Editorial close-up focused on neckline and hands: gold chain with round green jade pendant, delicate drop earring visible near hair, and thin gold ring against red blazer fabric. Realistic metal, gemstone, skin and fabric textures."]
+];
+const negative="Negative prompt: different person, changed facial identity, altered hairstyle, inconsistent outfit, extra or missing jewelry, distorted face, asymmetrical eyes, deformed hands, extra fingers, unrealistic anatomy, plastic skin, excessive retouching, cartoon, anime, illustration, low resolution, blur, text, watermark, collage, contact sheet, multiple panels.";
+const prompts=views.map((v,i)=>String(i+1).padStart(2,"0")+" — "+v[0]+"\n"+common+" "+v[1]+"\n"+negative);
+const host=document.getElementById("views");
+views.forEach((v,i)=>{const el=document.createElement("article");el.className="view";el.innerHTML='<div class="num">VIEW '+String(i+1).padStart(2,"0")+'</div><h3></h3><p></p><div class="actions"><button type="button">Copy prompt</button></div>';el.querySelector("h3").textContent=v[0];el.querySelector("p").textContent=v[1];el.querySelector("button").addEventListener("click",async()=>{await navigator.clipboard.writeText(prompts[i]);document.getElementById("status").textContent="Copied: "+v[0]});host.appendChild(el)});
+document.getElementById("copyAll").onclick=async()=>{await navigator.clipboard.writeText(prompts.join("\n\n"));document.getElementById("status").textContent="All eight prompts copied."};
+document.getElementById("download").onclick=()=>{const blob=new Blob([prompts.join("\n\n")],"text/plain");const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sania-individual-image-prompts.txt";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const img=document.getElementById("preview");img.src=URL.createObjectURL(f);img.style.display="block";document.getElementById("status").textContent="Reference loaded locally in this browser."});
+</script></body></html>
